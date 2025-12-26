@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Chat IA</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            /* Asegura que el fondo animado se vea */
+            background: linear-gradient(135deg, var(--body-gradient-start), var(--body-gradient-middle), var(--body-gradient-end));
+            background-size: 200% 200%;
+            animation: background-pan 15s linear infinite alternate;
+        }
+
+        .auth-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            width: 350px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            text-align: center;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5), 
+                        0 0 20px var(--neon-blue), 
+                        0 0 20px var(--neon-pink);
+            position: relative;
+        }
+
+        .auth-card h2 {
+            color: white;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px var(--neon-blue);
+            font-size: 2em;
+        }
+
+        .auth-card input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--neon-blue);
+            border-radius: 25px;
+            color: white;
+            text-align: center;
+            font-size: 1.1em;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .auth-card input:focus {
+            box-shadow: 0 0 10px var(--neon-blue);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .auth-card button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+
+        .auth-card button:hover {
+            transform: scale(1.05);
+        }
+
+        .toggle-text {
+            margin-top: 20px;
+            color: #ddd;
+            font-size: 0.9em;
+        }
+
+        .toggle-text span {
+            color: var(--neon-pink);
+            cursor: pointer;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+        #error-msg {
+            color: #ff4444;
+            margin-bottom: 15px;
+            display: none;
+            font-weight: bold;
+            text-shadow: 0 0 5px black;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-card">
+        <h2 id="title">Iniciar Sesión</h2>
+        <div id="error-msg"></div>
+
+        <form id="auth-form">
+            <input type="text" id="matricula" placeholder="Matrícula (9 dígitos)" maxlength="9" required>
+            <input type="password" id="password" placeholder="Contraseña" required>
+            <button type="submit" id="btn-submit">Entrar</button>
+        </form>
+
+        <p class="toggle-text">
+            <span id="toggle-link" onclick="toggleMode()">¿No tienes cuenta? Regístrate</span>
+        </p>
+    </div>
+
+    <script>
+        let isLogin = true;
+
+        function toggleMode() {
+            isLogin = !isLogin;
+            const title = document.getElementById('title');
+            const btn = document.getElementById('btn-submit');
+            const link = document.getElementById('toggle-link');
+            const errorDiv = document.getElementById('error-msg');
+            
+            errorDiv.style.display = 'none';
+
+            if (isLogin) {
+                title.innerText = "Iniciar Sesión";
+                btn.innerText = "Entrar";
+                link.innerText = "¿No tienes cuenta? Regístrate";
+            } else {
+                title.innerText = "Crear Cuenta";
+                btn.innerText = "Registrar";
+                link.innerText = "¿Ya tienes cuenta? Inicia sesión";
+            }
+        }
+
+        document.getElementById('auth-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const matricula = document.getElementById('matricula').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('error-msg');
+
+            // Validar 9 dígitos
+            if (!/^\d{9}$/.test(matricula)) {
+                errorDiv.innerText = "La matrícula debe ser de 9 dígitos numéricos.";
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            const endpoint = isLogin ? '/api/auth/login' : '/api/auth/register';
+
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ matricula, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    window.location.href = '/index.html';
+                } else {
+                    errorDiv.innerText = data.error || "Error desconocido";
+                    errorDiv.style.display = 'block';
+                }
+            } catch (err) {
+                errorDiv.innerText = "Error de conexión con el servidor";
+                errorDiv.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

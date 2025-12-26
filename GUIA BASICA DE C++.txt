@@ -1,0 +1,147 @@
+GUIA BASICA DE C++ (VERSION INTRODUCTORIA) Basado en: Fundamentos de Programación en C++
+
+1. SALIDA EN PANTALLA (cout)  
+
+¿Para qué sirve? Permite mostrar información en pantalla. Es la forma principal en que un programa se comunica con el usuario.
+
+¿Cómo se realiza? Se utiliza el objeto cout de la biblioteca iostream.
+
+Ejemplo básico: #include using namespace std;
+
+int main() { cout << "Hola mundo"; return 0; }
+
+Ejemplo nuevo (más claro): cout << "Sistema iniciado correctamente" << endl; cout << 5 + 3 << endl;
+
+Actividad: Escribe dos instrucciones cout:
+
+Una que muestre tu nombre
+
+Otra que muestre el resultado de 10 + 20
+
+
+2. VARIABLES
+
+¿Para qué sirve? Las variables almacenan datos en memoria para poder reutilizarlos durante la ejecución del programa.
+
+¿Cómo se realiza? Tipo nombre_variable = valor;
+
+Ejemplo: int edad = 20; string usuario = "Carlos"; float saldo = 150.75;
+
+Actividad: Crea una variable llamada descuento con valor 0.15
+
+
+
+3. TIPOS DE DATOS
+
+¿Para qué sirve? Definen el tipo de información que una variable puede almacenar.
+
+Tipos de datos más comunes en C++: int -> números enteros float -> números decimales string -> texto bool -> verdadero o falso
+
+Ejemplo: int cantidad = 3; float precio = 19.99; string producto = "Laptop"; bool disponible = true;
+
+Actividad: Declara una variable llamada es_estudiante con valor true
+
+
+4. ENTRADA DE DATOS (cin)
+
+¿Para qué sirve? Permite al usuario ingresar información desde el teclado.
+
+¿Cómo se realiza? Se utiliza el objeto cin.
+
+Ejemplo: int edad; cout << "Ingresa tu edad: "; cin >> edad;
+
+Ejemplo con texto: string correo; cout << "Ingresa tu correo: "; cin >> correo;
+
+Actividad: Solicita al usuario su correo electrónico y guárdalo en una variable
+
+
+5. OPERADORES
+
+¿Para qué sirve? Permiten realizar cálculos matemáticos y comparaciones lógicas.
+
+Aritméticos:
+
+suma
+
+resta
+
+multiplicación / división
+
+Relacionales:
+
+mayor que < menor que == igual a != diferente de
+
+Lógicos: && y || o ! no
+
+Ejemplo: int edad = 17; if (edad >= 18) { cout << "Acceso permitido"; }
+
+Actividad: Escribe una condición que valide si precio > 100 && disponible == true
+
+
+6. IF - ELSE
+
+¿Para qué sirve? Permite ejecutar diferentes bloques de código dependiendo de una condición.
+
+Ejemplo: int calificacion = 5; if (calificacion >= 6) { cout << "Aprobado"; } else { cout << "Reprobado"; }
+
+Actividad: Escribe un programa que indique si una persona puede votar (edad >= 18)
+
+
+7. IF - ELSE IF - ELSE
+
+¿Para qué sirve? Permite evaluar múltiples condiciones.
+
+Ejemplo: float promedio = 8.5; if (promedio >= 9) { cout << "Excelente"; } else if (promedio >= 6) { cout << "Aprobado"; } else { cout << "Reprobado"; }
+
+Actividad: Clasifica una calificación en Excelente, Aprobado o Reprobado
+
+
+8. COMENTARIOS
+
+¿Para qué sirve? Los comentarios sirven para documentar el código y no afectan la ejecución.
+
+¿Cómo se realiza? // comentario de una línea /* comentario de varias líneas */
+
+Ejemplo: // Este programa calcula el total a pagar
+
+Actividad: Escribe un comentario que explique para qué sirve una variable llamada total
+
+
+9. CONVERSION DE TIPOS
+
+¿Para qué sirve? Permite cambiar el tipo de dato de una variable.
+
+Ejemplos: int edad = stoi("20"); float precio = stof("19.5"); string texto = to_string(15);
+
+Actividad: Convierte el número 15 a texto y guárdalo en una variable
+
+
+10. EJERCICIO INTEGRADOR BASICO
+
+Objetivo: Crear un pequeño programa que pida datos al usuario y tome una decisión.
+
+Ejemplo completo: #include #include using namespace std;
+
+int main() { string nombre; int edad; bool estudiante;
+
+cout << "Nombre: ";
+cin >> nombre;
+
+
+cout << "Edad: ";
+cin >> edad;
+
+
+cout << "Es estudiante? (1 = si, 0 = no): ";
+cin >> estudiante;
+
+
+if (edad >= 18) {
+cout << nombre << " es mayor de edad" << endl;
+} else {
+cout << nombre << " es menor de edad" << endl;
+}
+
+
+return 0;
+

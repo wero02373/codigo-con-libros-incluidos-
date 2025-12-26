@@ -1,0 +1,243 @@
+1. PACKAGE 
+
+¿Para qué sirve? Organización. Imagina que tu código es una oficina llena de archivos. Los packages (paquetes) son las carpetas o cajones donde guardas archivos relacionados para mantener el orden. Evitan mezclar "facturas" con "fotos".
+
+¿Cómo se realiza? Se escribe la palabra package seguida de la ruta deseada (separada por puntos) en la primera línea del archivo.
+
+Ejemplo del Libro: package libro.cap01;
+
+Ejemplo Nuevo (Más claro): package videojuego.personajes.enemigos; // Indica que este archivo pertenece a la carpeta de enemigos dentro del juego.
+
+Actividad: Escribe cómo definirías el paquete para un archivo que controla la "Base de Datos" dentro de un sistema de "Ventas".
+
+2. IMPORT 
+¿Para qué sirve? Traer herramientas. Java tiene miles de herramientas prefabricadas. import le dice al programa: "Necesito esta herramienta específica de la biblioteca de Java".
+
+¿Cómo se realiza? Escribe import seguido de la ruta de la clase (herramienta) que necesitas. Va después del package.
+
+Ejemplo del Libro: import java.util.Scanner;
+
+Ejemplo Nuevo (Más claro): import java.util.Random; // Importa la herramienta para generar números aleatorios (suerte/azar).
+
+Actividad: Escribe el código para importar la herramienta ArrayList que se encuentra dentro de java.util.
+
+3. CLASS 
+¿Para qué sirve? El molde. En Java, todo es un objeto creado a partir de un molde llamado Clase. Si quieres un "Coche", primero defines la clase "Coche" (el plano) y luego creas los coches reales.
+
+¿Cómo se realiza? Usa public class seguido del nombre (inicia con Mayúscula) y llaves { } que encierran el código.
+
+Ejemplo del Libro: public class HolaMundo {}
+
+Ejemplo Nuevo (Más claro): public class UsuarioNetflix { // Aquí iría el código del usuario (nombre, perfil, lista de favoritos) }
+
+Actividad: Escribe la definición básica de una clase para representar una "Cancion".
+
+4. PUBLIC STATIC VOID MAIN(STRING[] ARGS) 
+¿Para qué sirve? El botón de encendido. Es lo primero que busca la computadora para arrancar tu programa. Sin esto, no pasa nada.
+
+¿Cómo se realiza? Es una firma estándar. Se escribe exactamente igual dentro de tu clase principal.
+
+Ejemplo del Libro: public static void main(String[] args)
+
+Ejemplo Nuevo (En contexto): public class IniciarSistema { public static void main(String[] args) { // El programa arranca aquí System.out.println("Sistema iniciado..."); } }
+
+Actividad: Escribe la línea de código exacta del método main para un programa llamado "Calculadora".
+
+5. SYSTEM.OUT.PRINT / PRINTLN 
+¿Para qué sirve? Hablar. Muestra texto o resultados en la pantalla (consola).
+
+print: Escribe y espera ahí mismo.
+
+println: Escribe y salta al renglón de abajo.
+
+¿Cómo se realiza? System.out.println("Texto");
+
+Ejemplo del Libro: Muestra información en consola.
+
+Ejemplo Nuevo (Más claro): System.out.print("Cargando..."); System.out.println("¡Completo!"); // Resultado visual: Cargando...¡Completo! (y luego baja de línea)
+
+Actividad: Escribe el código para saludar al usuario diciendo "Bienvenido al curso" con un salto de línea al final.
+
+6. SCANNER 
+¿Para qué sirve? Escuchar. Permite que el programa capture lo que el usuario escribe en el teclado.
+
+¿Cómo se realiza?
+
+Importas java.util.Scanner.
+
+Creas el objeto Scanner.
+
+Usas sus comandos (nextInt, nextLine) para leer.
+
+Ejemplo del Libro: Scanner scanner = new Scanner(System.in);
+
+Ejemplo Nuevo (Más claro): Scanner teclado = new Scanner(System.in); System.out.println("Escribe tu nombre:"); String nombre = teclado.nextLine(); // Guarda lo que escribas en la variable nombre
+
+Actividad: Escribe las líneas para crear un Scanner y leer un número entero (edad) del usuario.
+
+7. TIPOS DE DATOS 
+¿Para qué sirve? Contenedores. Debes decirle a Java qué tipo de información vas a guardar: ¿texto?, ¿números enteros?, ¿decimales?
+
+¿Cómo se realiza? tipo nombreVariable = valor;
+
+Ejemplo del Libro: int, double, String, boolean, char...
+
+Ejemplo Nuevo (Más claro): int edad = 25; // Número entero double altura = 1.75; // Con decimales boolean esAdmin = false; // Verdadero/Falso String apodo = "JaviPro"; // Texto
+
+Actividad: Declara una variable de tipo boolean llamada tieneDescuento y asígnale el valor true.
+
+8. COMENTARIOS 
+¿Para qué sirve? Notas adhesivas. Texto que el programa ignora, sirve para que tú u otros humanos entiendan el código.
+
+¿Cómo se realiza? // para una línea. /* ... */ para bloques.
+
+Ejemplo del Libro: // comentario de una línea
+
+Ejemplo Nuevo (Más claro): // Esta fórmula calcula el área del triángulo /* Autor: Juan Perez Fecha: 2023 */
+
+Actividad: Escribe un comentario que explique: "Esta variable guarda el saldo del banco".
+
+9. IF - ELSE 
+¿Para qué sirve? Decisiones. Una bifurcación en el camino: Si pasa A, haz esto; si no, haz aquello.
+
+¿Cómo se realiza? if (condición) { ... } else { ... }
+
+Ejemplo del Libro: if (edad >= 18) { } else { }
+
+Ejemplo Nuevo (Más claro): if (claveCorrecta == true) { System.out.println("Acceso concedido"); } else { System.out.println("Acceso denegado, intenta de nuevo"); }
+
+Actividad: Escribe un if-else que verifique si temperatura > 30. Si sí, imprime "Hace calor", si no, "Clima agradable".
+
+10. OPERADOR TERNARIO 
+¿Para qué sirve? If-Else de bolsillo. Una forma rápida de asignar un valor u otro en una sola línea.
+
+¿Cómo se realiza? (condición) ? valor_si_verdadero : valor_si_falso;
+
+Ejemplo del Libro: condicion ? valorTrue : valorFalse
+
+Ejemplo Nuevo (Más claro): String estado = (bateria < 20) ? "Batería Baja" : "Batería Normal";
+
+Actividad: Usa el ternario para asignar a precio el valor 100 si esVip es true, o 200 si es false.
+
+11. SWITCH 
+¿Para qué sirve? Menú de opciones. En vez de muchos "if", eliges un camino directo según un valor.
+
+¿Cómo se realiza? switch(variable) { case valor: accion; break; ... }
+
+Ejemplo del Libro: Decisión múltiple según valor.
+
+Ejemplo Nuevo (Más claro): int opcion = 2; switch (opcion) { case 1: System.out.println("Iniciar Juego"); break; case 2: System.out.println("Cargar Partida"); break; // Se ejecuta este case 3: System.out.println("Salir"); break; }
+
+Actividad: Escribe un case para cuando el valor sea "Rojo" que imprima "Detenerse".
+
+12. WHILE 
+¿Para qué sirve? Repetir. Un ciclo que sigue girando MIENTRAS una condición sea verdad.
+
+¿Cómo se realiza? while (condición) { código }
+
+Ejemplo del Libro: Ciclo que se repite mientras la condición sea verdadera.
+
+Ejemplo Nuevo (Más claro): int carga = 0; while (carga < 100) { System.out.println("Cargando: " + carga + "%"); carga = carga + 10; }
+
+Actividad: Escribe un bucle while que imprima "Alarma sonando" mientras activo == true.
+
+13. DO-WHILE 
+¿Para qué sirve? Hacer y luego preguntar. Garantiza que el código se ejecuta AL MENOS una vez, y luego revisa si repite.
+
+¿Cómo se realiza? do { código } while (condición);
+
+Ejemplo del Libro: Ciclo que se ejecuta al menos una vez.
+
+Ejemplo Nuevo (Más claro): // Pide contraseña al menos una vez, y repite si falla do { System.out.println("Introduce clave:"); } while (claveIncorrecta);
+
+Actividad: Completa la estructura para un do-while que sume puntos mientras puntos < 1000.
+
+14. FOR 
+¿Para qué sirve? Contador preciso. Repetir algo un número exacto de veces (ej. 10 veces).
+
+¿Cómo se realiza? for (inicio; condición; paso) { ... }
+
+Ejemplo del Libro: Ciclo con contador.
+
+Ejemplo Nuevo (Más claro): // Imprimir la tabla del 5 for (int i = 1; i <= 10; i++) { System.out.println("5 x " + i + " = " + (5*i)); }
+
+Actividad: Escribe un for que cuente hacia atrás del 10 al 1.
+
+15. ARRAYS 
+¿Para qué sirve? Colección fija. Una variable con compartimentos para guardar varios datos del mismo tipo.
+
+¿Cómo se realiza? Tipo[] nombre = new Tipo[cantidad];
+
+Ejemplo del Libro: int[] numeros = new int[10];
+
+Ejemplo Nuevo (Más claro): String[] diasSemana = {"Lunes", "Martes", "Miércoles", "Jueves", "Viernes"}; System.out.println("Hoy es " + diasSemana[0]); // Imprime Lunes
+
+Actividad: Crea un array de int llamado goles con tamaño 5.
+
+16. FINAL 
+¿Para qué sirve? Constante. Un valor que, una vez escrito, está prohibido cambiar.
+
+¿Cómo se realiza? Palabra final antes del tipo de dato.
+
+Ejemplo del Libro: public static final int LUNES = 1;
+
+Ejemplo Nuevo (Más claro): final double IVA = 0.16; // IVA = 0.20; // Esto daría error, no se puede cambiar.
+
+Actividad: Declara una constante String llamada EMPRESA con el valor "TechSolutions".
+
+17. OPERADORES 
+¿Para qué sirve? Cálculo y Lógica. Sumar, restar, comparar si algo es mayor o igual, o combinar condiciones.
+
+¿Cómo se realiza? Usando símbolos (+, -, ==, &&, ||).
+
+Ejemplo del Libro: Aritméticos (+ - * / %), Relacionales (== != > <), Lógicos (&& || !)
+
+Ejemplo Nuevo (Más claro): int puntos = 50; boolean tieneBonus = true; // Lógico: Si tiene más de 40 puntos Y (&&) tiene bonus if (puntos > 40 && tieneBonus) { System.out.println("Ganador Supremo"); }
+
+Actividad: Escribe la condición para: si edad >= 18 O (||) tienePermiso == true.
+
+= EJERCICIO INTEGRADOR (SUGERENCIA IMPLEMENTADA) =
+Este ejercicio combina 4 conceptos: Scanner, Tipos de datos, If-Else y Operadores.
+
+OBJETIVO: Crear un pequeño "Portero de Discoteca" virtual.
+
+CÓDIGO DE EJEMPLO:
+
+import java.util.Scanner; // 1. Import (Concepto 2)
+
+public class PorteroDiscoteca { // 2. Class (Concepto 3) public static void main(String[] args) { // 3. Main (Concepto 4)
+
+    // Preparar el oído del programa (Concepto 6: Scanner)
+    Scanner scanner = new Scanner(System.in);
+    
+    // Definir datos necesarios (Concepto 7: Tipos de datos)
+    int edadMinima = 18;
+    double precioEntrada = 10.0;
+    
+    System.out.println("--- BIENVENIDO AL CLUB JAVA ---");
+    System.out.print("Por favor, dime tu edad: ");
+    int edadUsuario = scanner.nextInt(); // Leer edad
+    
+    System.out.print("¿Traes dinero? (Escribe la cantidad): ");
+    double dineroUsuario = scanner.nextDouble(); // Leer dinero
+    
+    // Tomar decisión compleja (Concepto 9 y 17: If-Else y Operadores)
+    // Debe ser mayor de edad Y tener suficiente dinero
+    if (edadUsuario >= edadMinima && dineroUsuario >= precioEntrada) {
+        System.out.println("¡Puedes pasar! Disfruta la fiesta.");
+        System.out.println("Te sobran: $" + (dineroUsuario - precioEntrada)); // Operador Aritmético
+    } else {
+        System.out.println("Lo siento, no puedes pasar.");
+        
+        // Ayuda extra para saber por qué falló (Anidamiento)
+        if (edadUsuario < edadMinima) {
+            System.out.println("- Eres menor de edad.");
+        }
+        if (dineroUsuario < precioEntrada) {
+            System.out.println("- No te alcanza el dinero.");
+        }
+    }
+}
+}
+
+ACTIVIDAD INTEGRADORA PARA TI: Modifica el código anterior para añadir una variable boolean conoceAlDueño. Cambia la condición if principal para que la persona pueda pasar si cumple los requisitos anteriores O (||) si conoceAlDueño es verdadero (sin importar edad o dinero). <ctrl46>,provider:<ctrl46>keep<ctrl46>,title:<ctrl46>Guia_Java_Principiantes.txt<ctrl46>}

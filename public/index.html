@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asistente de IA Avanzado</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="chat-wrapper">
+        <div class="chat-header">
+            <h1>herramienta de apoyo</h1>
+            <button onclick="logout()" class="logout-btn">
+            Cerrar Sesión
+            </button>
+        </div>
+        
+        <div class="chat-box" id="chat-box"></div>
+        
+        <div id="typing-indicator" class="typing-indicator" style="display: none;">
+            IA está escribiendo<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span>
+        </div>
+        
+        <div class="chat-input-area">
+            <input type="text" id="user-input" placeholder="Escribe tu mensaje aquí..." onkeyup="handleKeyPress(event)">
+            <button onclick="sendMessage()">Enviar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <script>
+        async function logout() {
+            try {
+                await fetch('/api/auth/logout', { method: 'POST' });
+                window.location.href = '/login.html';
+            } catch (e) {
+                console.error("Error al salir", e);
+            }
+        }
+    </script>
+</body>
+</html>

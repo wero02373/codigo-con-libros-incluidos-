@@ -1,0 +1,545 @@
+/* Base y reset */
+:root {
+    /* Paleta de colores ajustada para la estética neón/oscura */
+    --primary-color: #3f51b5; /* Azul índigo profundo (menos usado directamente) */
+    --secondary-color: #e8eaf6; /* Azul grisáceo muy claro (menos usado directamente) */
+    --background-color: #fcfcfc; /* Fondo general de la página (menos usado directamente) */
+    --text-color: #212121; /* Color de texto principal (menos usado directamente) */
+    --text-light-color: #757575; /* Color de texto secundario/ligero (menos usado directamente) */
+    --border-color: #bdbdbd; /* Color de bordes sutiles (menos usado directamente) */
+
+    /* Colores de burbujas (Ajustados para la nueva estética plana/oscura con transparencia) */
+    --user-bubble-bg: rgba(0, 255, 255, 0.2); /* Cian semi-transparente para la burbuja del usuario, permitiendo ver el fondo oscuro. */
+    --user-bubble-text: #E0E0E0; /* Texto claro para la burbuja del usuario para asegurar contraste en fondos oscuros. */
+    --ai-bubble-bg: rgba(255, 0, 255, 0.2); /* Magenta semi-transparente para la burbuja de la IA, a juego con el estilo neón. */
+    --ai-bubble-text: #E0E0E0; /* Texto claro para la burbuja de la IA. */
+    --bubble-border-radius: 8px; /* Radio de borde uniforme y más plano para las burbujas, como en la imagen de referencia. */
+
+    /* Sombras (más suaves) */
+    --shadow-subtle: rgba(0, 0, 0, 0.04);
+    --shadow-medium: rgba(0, 0, 0, 0.08);
+    --shadow-strong: rgba(0, 0, 0, 0.15);
+
+    /* NUEVOS COLORES PARA ESTÉTICA JUVENIL/NEÓN */
+    --neon-blue: #00FFFF; /* Color cian vibrante usado para acentos neón. */
+    --neon-pink: #FF00FF; /* Color magenta vibrante usado para acentos neón. */
+    --dark-bg-gradient-start: #1A0F2B; /* Color inicial para gradientes de fondos oscuros. */
+    --dark-bg-gradient-end: #0A0A1A; /* Color final para gradientes de fondos oscuros. */
+    --translucent-card-bg: rgba(255, 255, 255, 0.05); /* Fondo muy ligeramente blanco y transparente para el efecto 'glassmorphism'. */
+    --translucent-card-border: rgba(255, 255, 255, 0.1); /* Borde sutil y transparente para elementos con 'glassmorphism'. */
+
+    /* Nuevas variables para la interfaz de entrada */
+    --input-bg-color: rgba(0, 0, 0, 0.3); /* Fondo oscuro semi-transparente para el campo de entrada. */
+    --input-border-color: var(--neon-blue); /* Borde predeterminado para el campo de entrada, usando el azul neón. */
+    --input-focus-shadow: 0 0 10px var(--neon-blue); /* Sombra de resplandor para el campo de entrada cuando está enfocado. */
+    --input-text-color: #E0E0E0; /* Color del texto que el usuario escribe en el campo de entrada. */
+    --input-placeholder-color: #888888; /* Color del texto de marcador de posición en el campo de entrada. */
+    --button-bg-gradient: linear-gradient(90deg, var(--neon-blue), var(--neon-pink)); /* Gradiente de fondo para los botones, creando un efecto neón. */
+    --button-shadow-neon: 0 0 15px rgba(0, 255, 255, 0.5), 0 0 15px rgba(255, 0, 255, 0.5); /* Sombra de resplandor para los botones. */
+
+    /* Nuevas variables para el fondo del body */
+    --body-gradient-start: #1a0f2b; /* Un morado muy oscuro, inicio del gradiente del fondo. */
+    --body-gradient-middle: #30194e; /* Un morado más claro, punto medio del gradiente. */
+    --body-gradient-end: #0a0a1a; /* Un azul muy oscuro, final del gradiente del fondo. */
+}
+
+body {
+    /* Define las propiedades básicas de la página. 'font-family' establece una fuente moderna y legible. */
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex; /* Utiliza flexbox para centrar y organizar el contenido. */
+    flex-direction: column; /* Organiza los elementos en una columna. */
+    justify-content: flex-start; /* Alinea los elementos al inicio del eje principal (arriba). */
+    align-items: center; /* Centra los elementos horizontalmente. */
+    min-height: 100vh; /* Asegura que el body ocupe al menos el 100% de la altura de la ventana. */
+    /* Fondo con gradiente más complejo para la estética vibrante. Combina tonos morados y azules oscuros para el ambiente neón. */
+    background: linear-gradient(135deg, var(--body-gradient-start), var(--body-gradient-middle), var(--body-gradient-end));
+    background-size: 200% 200%; /* Permite que el gradiente sea más grande que el contenedor, lo que es necesario para la animación. */
+    animation: background-pan 15s linear infinite alternate; /* Aplica una animación para que el gradiente se mueva suavemente, creando un efecto dinámico. */
+    color: white; /* Establece el color de texto predeterminado a blanco para que contraste con el fondo oscuro. */
+    overflow-x: hidden; /* Evita que aparezca una barra de desplazamiento horizontal. */
+}
+
+/* Animación para el fondo del body */
+@keyframes background-pan {
+    /* Define la animación 'background-pan'. Hace que la posición del fondo se desplace, creando un movimiento sutil en el gradiente. */
+    0% { background-position: 0% 50%; } /* Inicia la animación con el fondo posicionado a la izquierda. */
+    100% { background-position: 100% 50%; } /* Mueve el fondo completamente a la derecha. */
+}
+
+.chat-wrapper {
+    /* Estilos para el efecto glassmorphism y borde neón para el contenedor principal del chat. */
+    background: var(--translucent-card-bg); /* Aplica un fondo muy ligeramente blanco y transparente para el efecto de vidrio. */
+    border: 1px solid var(--translucent-card-border); /* Añade un borde sutil y transparente. */
+    border-radius: 12px; /* Redondea las esquinas del contenedor principal. */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.6), /* Añade una sombra oscura para dar profundidad. */
+                0 0 25px var(--neon-blue), /* Agrega un resplandor azul neón. */
+                0 0 25px var(--neon-pink); /* Agrega un resplandor rosa neón. */
+    backdrop-filter: blur(10px); /* Aplica un desenfoque al fondo detrás del elemento, creando el efecto 'glassmorphism'. */
+    -webkit-backdrop-filter: blur(10px); /* Propiedad para compatibilidad con navegadores basados en WebKit (Safari). */
+    width: 90%; /* Ancho del contenedor, relativo a su padre. */
+    max-width: 700px; /* Ancho máximo para el contenedor del chat. */
+    display: flex; /* Utiliza flexbox para la disposición interna. */
+    flex-direction: column; /* Organiza los elementos internos en una columna. */
+    overflow: hidden; /* Oculta cualquier contenido que se desborde del contenedor. */
+    margin: 40px auto 20px auto; /* Centra el contenedor horizontalmente y le da márgenes superior e inferior. */
+    position: relative; /* Necesario para posicionar el pseudo-elemento `::before`. */
+}
+
+/* Pseudo-elemento para el borde animado del chat-wrapper */
+.chat-wrapper::before {
+    /* Crea un pseudo-elemento que actuará como el borde animado y brillante. */
+    content: ''; /* Propiedad obligatoria para pseudo-elementos. */
+    position: absolute; /* Permite posicionarlo libremente dentro de su padre (chat-wrapper). */
+    top: -5px; /* Extiende el pseudo-elemento ligeramente fuera del contenedor. */
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-radius: 15px; /* Redondea las esquinas, ligeramente más grande que el contenedor principal. */
+    background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink), var(--neon-blue)); /* Aplica un gradiente neón. */
+    background-size: 200% 200%; /* Permite la animación del gradiente. */
+    animation: glowing-border 4s linear infinite alternate; /* Aplica la animación de resplandor. */
+    z-index: -1; /* Coloca el pseudo-elemento detrás del contenido del chat-wrapper. */
+    filter: blur(8px); /* Aplica un desenfoque para el efecto de resplandor difuso. */
+}
+
+/* Animación de borde brillante para el chat-wrapper */
+@keyframes glowing-border {
+    /* Define la animación que hace que el gradiente del borde se desplace, creando el efecto de "brillo" animado. */
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Encabezado del chat - CON LA ESTÉTICA SOLICITADA */
+.chat-header {
+    /* Estiliza la barra de título del chat. */
+    background: linear-gradient(90deg, rgba(26,15,43,0.8), rgba(48,25,78,0.8), rgba(26,15,43,0.8)); /* Fondo degradado oscuro semi-transparente para que el fondo del `body` se vea a través. */
+    color: white; /* Color del texto del encabezado. */
+    padding: 22px 25px; /* Espaciado interno. */
+    text-align: center; /* Centra el texto. */
+    font-size: 1.25em; /* Tamaño de fuente. */
+    font-weight: 700; /* Grosor de la fuente. */
+    border-bottom: 2px solid; /* Define un borde inferior. */
+    border-image: linear-gradient(to right, var(--neon-blue), var(--neon-pink)) 1; /* Aplica un gradiente neón al borde inferior, creando una línea brillante. */
+    border-top-left-radius: 12px; /* Redondea las esquinas superiores izquierdas. */
+    border-top-right-radius: 12px; /* Redondea las esquinas superiores derechas. */
+    letter-spacing: 0.8px; /* Espaciado entre letras. */
+    position: relative; /* Necesario para controlar el z-index. */
+    z-index: 2; /* Asegura que el encabezado esté por encima de otros elementos. */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.6); /* Agrega una sombra sutil para darle algo de relieve. */
+}
+
+.chat-header h1 {
+    /* Estiliza el texto del título dentro del encabezado. */
+    margin: 0; /* Elimina los márgenes predeterminados del h1. */
+    font-size: 1.8em; /* Tamaño de fuente del título. */
+    text-shadow: 0 0 8px var(--neon-blue), 0 0 15px var(--neon-pink); /* Agrega un efecto de resplandor neón al texto. */
+    color: white; /* Asegura que el texto del título sea blanco. */
+}
+
+/* Caja de mensajes */
+.chat-box {
+    /* Define el área donde se muestran los mensajes. */
+    flex-grow: 1; /* Permite que el chat-box ocupe todo el espacio disponible. */
+    padding: 20px 25px; /* Espaciado interno. */
+    overflow-y: auto; /* Habilita el desplazamiento vertical si el contenido excede la altura. */
+    max-height: 500px; /* Establece una altura máxima para la caja de chat. */
+    background-color: rgba(0, 0, 0, 0.1); /* Fondo muy sutil para el área de mensajes. */
+    display: flex; /* Utiliza flexbox para organizar las burbujas de mensajes. */
+    flex-direction: column; /* Organiza las burbujas en una columna. */
+    gap: 12px; /* Espacio entre cada burbuja de mensaje. */
+    padding-bottom: 80px; /* Añade un espacio extra en la parte inferior para que los mensajes no queden ocultos por el área de entrada. */
+    border-left: 1px solid rgba(255,255,255,0.05); /* Borde sutil lateral izquierdo translúcido. */
+    border-right: 1px solid rgba(255,255,255,0.05); /* Borde sutil lateral derecho translúcido. */
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.3); /* Sombra interna sutil para dar profundidad al área de chat. */
+}
+
+/* Scrollbar estilizado */
+.chat-box::-webkit-scrollbar { width: 8px; } /* Define el ancho de la barra de desplazamiento. */
+.chat-box::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); } /* Estiliza la pista (fondo) de la barra de desplazamiento. */
+.chat-box::-webkit-scrollbar-thumb {
+    /* Estiliza el "pulgar" (el control que se arrastra) de la barra de desplazamiento. */
+    background-color: rgba(255, 255, 255, 0.3); /* Un gris claro translúcido. */
+    border-radius: 10px; /* Bordes redondeados. */
+    border: 2px solid rgba(0, 0, 0, 0.1); /* Borde sutil. */
+}
+.chat-box::-webkit-scrollbar-thumb:hover { background-color: rgba(255, 255, 255, 0.5); } /* Cambia el color del pulgar al pasar el ratón. */
+
+
+/* Estilos de los mensajes (burbujas de chat) */
+.message-container {
+    /* Contenedor para cada mensaje individual. Utiliza flexbox para alinear la burbuja y permite animaciones. */
+    display: flex;
+    align-items: flex-start; /* Alinea el contenido del mensaje en la parte superior. */
+    max-width: 85%; /* Limita el ancho de la burbuja para evitar que ocupe todo el espacio. */
+    animation: messageFadeIn 0.3s ease-out forwards; /* Aplica una animación para que las burbujas aparezcan suavemente. */
+    transform: translateY(10px); /* Inicia la burbuja ligeramente más abajo para el efecto de fade-in. */
+    opacity: 0; /* Inicia la burbuja invisible. */
+}
+
+.message-user {
+    /* Estilos específicos para los mensajes enviados por el usuario. */
+    justify-content: flex-end; /* Alinea la burbuja a la derecha del contenedor. */
+    margin-left: auto; /* Empuja la burbuja completamente a la derecha. */
+    animation-delay: 0.1s; /* Retraso sutil en la animación de los mensajes del usuario. */
+}
+
+.message-ai {
+    /* Estilos específicos para los mensajes enviados por la IA. */
+    justify-content: flex-start; /* Alinea la burbuja a la izquierda del contenedor. */
+    margin-right: auto; /* Empuja la burbuja completamente a la izquierda. */
+    animation-delay: 0.2s; /* Retraso sutil en la animación de los mensajes de la IA. */
+}
+
+@keyframes messageFadeIn {
+    /* Define la animación para que los mensajes aparezcan suavemente. */
+    to {
+        opacity: 1; /* Hace el mensaje completamente visible. */
+        transform: translateY(0); /* Mueve el mensaje a su posición final. */
+    }
+}
+
+.message-bubble {
+    /* Estilos de la burbuja de chat en sí. */
+    padding: 12px 18px; /* Espaciado interno de la burbuja. */
+    border-radius: var(--bubble-border-radius); /* Aplica el radio de borde definido en las variables (8px). */
+    word-wrap: break-word; /* Asegura que el texto largo se ajuste dentro de la burbuja. */
+    max-width: 100%; /* La burbuja no excede su ancho. */
+    line-height: 1.6; /* Espaciado entre líneas para mejor legibilidad. */
+    font-size: 1.0em; /* Tamaño de fuente. */
+    transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s; /* Transiciones suaves para cambios de estado. */
+    position: relative; /* Necesario para el pseudo-elemento de borde neón. */
+    overflow: hidden; /* Oculta cualquier desbordamiento del pseudo-elemento. */
+}
+
+/* Pseudo-elemento para el borde neón de las burbujas */
+.message-bubble::before {
+    /* Crea un pseudo-elemento para el resplandor de borde neón alrededor de cada burbuja. */
+    content: ''; /* Propiedad obligatoria para pseudo-elementos. */
+    position: absolute; /* Posiciona el pseudo-elemento de forma absoluta dentro de la burbuja. */
+    top: -2px; /* Extiende el pseudo-elemento ligeramente fuera del borde de la burbuja. */
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: calc(var(--bubble-border-radius) + 2px); /* Redondea las esquinas, ligeramente más grande que la burbuja. */
+    z-index: -1; /* Coloca el pseudo-elemento detrás del contenido de la burbuja. */
+    opacity: 0.7; /* Hace el resplandor semi-transparente. */
+    filter: blur(3px); /* Aplica un desenfoque para el efecto de resplandor difuso. */
+}
+
+.message-user .message-bubble {
+    /* Estilos de fondo y texto para la burbuja del usuario, usando el cian neón semi-transparente. */
+    background-color: var(--user-bubble-bg);
+    color: var(--user-bubble-text);
+}
+
+.message-user .message-bubble::before {
+    /* Aplica un gradiente neón para el resplandor de la burbuja del usuario. */
+    background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink));
+}
+
+.message-ai .message-bubble {
+    /* Estilos de fondo y texto para la burbuja de la IA, usando el magenta neón semi-transparente. */
+    background-color: var(--ai-bubble-bg);
+    color: var(--ai-bubble-text);
+}
+
+.message-ai .message-bubble::before {
+    /* Aplica un gradiente neón para el resplandor de la burbuja de la IA. */
+    background: linear-gradient(45deg, var(--neon-pink), var(--neon-blue));
+}
+
+
+/* Icono para la retroalimentación de búsqueda */
+.search-feedback-icon {
+    /* Estiliza el icono de lupa que aparece cuando la IA está realizando una búsqueda. */
+    margin-right: 8px; /* Margen a la derecha del icono. */
+    font-size: 1.1em; /* Tamaño del icono. */
+    vertical-align: middle; /* Alinea el icono verticalmente con el texto. */
+    color: var(--neon-blue); /* Color neón para el ícono. */
+}
+.message-ai em { /* Estilo para el texto de retroalimentación (cursiva) */
+    color: var(--text-light-color); /* Mantiene el color más tenue para el texto cursiva de retroalimentación. */
+}
+
+
+/* Área de input y botón */
+.chat-input-area {
+    /* Contenedor del campo de texto y el botón de enviar. */
+    display: flex; /* Utiliza flexbox para la disposición. */
+    padding: 18px 25px; /* Espaciado interno. */
+    background-color: rgba(0, 0, 0, 0.4); /* Fondo oscuro semi-transparente para la barra de entrada. */
+    border-top: 1px solid rgba(255,255,255,0.05); /* Borde superior sutil y translúcido. */
+    gap: 12px; /* Espacio entre el input y el botón. */
+    border-bottom-left-radius: 12px; /* Redondea las esquinas inferiores para coincidir con el chat-wrapper. */
+    border-bottom-right-radius: 12px;
+    position: relative; /* Para controlar el z-index. */
+    z-index: 1; /* Asegura que esta área esté por encima del indicador de tipeo. */
+}
+
+.chat-input-area input[type="text"] {
+    /* Estilos para el campo de entrada de texto. */
+    flex-grow: 1; /* Permite que el input ocupe el espacio disponible. */
+    padding: 15px 22px; /* Espaciado interno. */
+    border: 1px solid var(--input-border-color); /* Borde cian/azul neón. */
+    border-radius: 30px; /* Bordes muy redondeados para el aspecto "píldora". */
+    font-size: 1.05em; /* Tamaño de fuente. */
+    outline: none; /* Elimina el contorno predeterminado al enfocar. */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease; /* Transiciones suaves al interactuar. */
+    background-color: var(--input-bg-color); /* Fondo oscuro semi-transparente. */
+    color: var(--input-text-color); /* Color del texto. */
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5); /* Sombra interna para un efecto de "hundido". */
+}
+
+.chat-input-area input[type="text"]::placeholder {
+    /* Estilos para el texto de marcador de posición (placeholder). */
+    color: var(--input-placeholder-color);
+    opacity: 0.8; /* Ligeramente transparente. */
+}
+
+.chat-input-area input[type="text"]:focus {
+    /* Estilos para el campo de entrada cuando está enfocado. */
+    border-color: var(--neon-pink); /* El borde cambia a magenta neón. */
+    box-shadow: var(--input-focus-shadow); /* Aplica el resplandor neón definido. */
+    background-color: rgba(0, 0, 0, 0.5); /* Se vuelve ligeramente más oscuro al enfocar. */
+}
+
+.chat-input-area button {
+    /* Estilos para el botón de enviar. */
+    padding: 15px 28px; /* Espaciado interno. */
+    background: var(--button-bg-gradient); /* Aplica el gradiente neón. */
+    color: white; /* Color del texto del botón. */
+    border: none; /* Elimina el borde predeterminado. */
+    border-radius: 30px; /* Bordes muy redondeados para el aspecto "píldora". */
+    cursor: pointer; /* Cambia el cursor a una mano al pasar por encima. */
+    font-size: 1.1em; /* Tamaño de fuente. */
+    font-weight: 600; /* Grosor de la fuente. */
+    transition: all 0.2s ease; /* Transiciones suaves para todas las propiedades. */
+    flex-shrink: 0; /* Evita que el botón se encoja. */
+    box-shadow: var(--button-shadow-neon); /* Aplica el resplandor neón. */
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5); /* Agrega un resplandor al texto del botón. */
+    text-transform: uppercase; /* Convierte el texto a mayúsculas. */
+    letter-spacing: 0.5px; /* Espaciado entre letras. */
+}
+
+.chat-input-area button:hover {
+    /* Estilos para el botón al pasar el ratón por encima. */
+    transform: translateY(-2px); /* Mueve el botón ligeramente hacia arriba para un efecto de "levantar". */
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.8), /* Intensifica el resplandor azul. */
+                0 0 20px rgba(255, 0, 255, 0.8); /* Intensifica el resplandor rosa. */
+}
+
+.chat-input-area button:active {
+    transform: translateY(0); /* Vuelve el botón a su posición original. */
+    box-shadow: var(--button-shadow-neon); /* Restaura la sombra original. */
+}
+
+.chat-input-area button:disabled {
+    /* Estilos para el botón cuando está deshabilitado. */
+    background: #555; /* Fondo gris oscuro. */
+    cursor: not-allowed; /* Cambia el cursor para indicar que no es interactivo. */
+    box-shadow: none; /* Elimina las sombras. */
+    transform: none; /* Elimina cualquier transformación. */
+    text-shadow: none; /* Elimina la sombra del texto. */
+}
+
+
+/* Indicador de tipeo */
+.typing-indicator {
+    /* Estilos para el mensaje "IA está escribiendo..." */
+    text-align: left; /* Alinea el texto a la izquierda. */
+    padding: 14px 25px; /* Espaciado interno. */
+    font-style: italic; /* Texto en cursiva. */
+    color: #AAAAAA; /* Color más claro para el indicador. */
+    font-size: 0.9em; /* Tamaño de fuente. */
+    background-color: rgba(0, 0, 0, 0.3); /* Fondo oscuro semi-transparente. */
+    border-top: 1px solid rgba(255, 255, 255, 0.05); /* Borde superior sutil. */
+    position: sticky; /* Se mantiene en su posición mientras se desplaza el contenido del chat. */
+    bottom: 0; /* Se adhiere a la parte inferior. */
+    width: 100%; /* Ocupa todo el ancho. */
+    box-sizing: border-box; /* Incluye padding y borde en el ancho. */
+    z-index: 1; /* Asegura que esté por encima del contenido del chat pero debajo del área de input. */
+    opacity: 0; /* Inicialmente invisible. */
+    transition: opacity 0.3s ease; /* Transición suave al aparecer/desaparecer. */
+}
+
+/* Animación para mostrar el typing indicator */
+.typing-indicator[style*="display: block"] {
+    /* Cuando el estilo 'display: block' se aplica (vía JavaScript), la opacidad cambia para mostrarlo. */
+    opacity: 1;
+}
+
+/* Animación de los puntos de tipeo */
+.typing-indicator .dot {
+    /* Estilos para los puntos de la animación de tipeo. */
+    opacity: 0; /* Inicialmente invisibles. */
+    animation: dot-blink 1.4s infinite steps(1, start); /* Aplica la animación de parpadeo. */
+}
+
+.typing-indicator .dot:nth-child(1) { animation-delay: 0s; } /* Retraso para el primer punto. */
+.typing-indicator .dot:nth-child(2) { animation-delay: 0.2s; } /* Retraso para el segundo punto. */
+.typing-indicator .dot:nth-child(3) { animation-delay: 0.4s; } /* Retraso para el tercer punto. */
+
+@keyframes dot-blink {
+    /* Define la animación de parpadeo para los puntos del indicador de tipeo. */
+    0%, 80%, 100% { opacity: 0; } /* Invisible al inicio, 80% y final. */
+    40% { opacity: 1; } /* Visible al 40%. */
+}
+
+
+/* Responsive design para pantallas más pequeñas */
+@media (max-width: 650px) { /* Se aplican estos estilos cuando el ancho de la ventana es de 650px o menos. */
+    body { padding: 0; } /* Elimina el padding del body en pantallas pequeñas. */
+    .chat-wrapper {
+        /* Adapta el contenedor principal para ocupar toda la pantalla en dispositivos pequeños. */
+        width: 100vw; /* 100% del ancho de la ventana. */
+        max-width: none; /* Elimina la restricción de ancho máximo. */
+        height: 100vh; /* 100% de la altura de la ventana. */
+        min-height: unset; /* Elimina la altura mínima. */
+        border-radius: 0; /* Elimina los bordes redondeados para un diseño de pantalla completa. */
+        box-shadow: none; /* Elimina las sombras. */
+    }
+    .chat-header, .chat-input-area { border-radius: 0; } /* Elimina los bordes redondeados del encabezado y del área de input. */
+    .chat-box { padding-bottom: 70px; } /* Ajusta el padding inferior de la caja de chat. */
+    .chat-input-area {
+        flex-direction: column; /* Apila el input y el botón verticalmente en pantallas pequeñas. */
+        padding: 15px 20px; /* Ajusta el padding del área de input. */
+        gap: 10px; /* Ajusta el espacio entre el input y el botón. */
+    }
+    .chat-input-area input[type="text"],
+    .chat-input-area button {
+        width: 100%; /* El input y el botón ocupan todo el ancho disponible. */
+        box-sizing: border-box; /* Incluye padding y borde en el ancho total. */
+    }
+}
+
+/* Animaciones sutiles para la interacción general (ej. input hover) */
+.chat-input-area input[type="text"]:hover {
+    border-color: var(--primary-color); /* Cambia el color del borde del input al pasar el ratón. */
+}
+
+/* NUEVOS ESTILOS PARA BLOQUES DE CÓDIGO Y BOTÓN DE COPIAR */
+
+/* Estilos para el contenedor del bloque de código */
+.code-block-wrapper {
+    position: relative; /* Para posicionar el botón de copiar de forma absoluta dentro de él. */
+    background-color: #282a36; /* Fondo oscuro similar al de editores de código (como los de la familia Atom/VSCode). */
+    border-radius: 8px; /* Bordes redondeados para que coincida con el estilo general. */
+    padding: 15px; /* Espaciado interno para que el código no toque los bordes. */
+    margin-top: 10px; /* Margen superior para separarlo del texto o burbuja anterior. */
+    overflow: hidden; /* Asegura que el contenido y el botón no se salgan si hay desbordamiento. */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Borde sutil y translúcido para un toque minimalista. */
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5); /* Sombra interna para dar una sensación de profundidad. */
+}
+
+/* Estilos para el botón de copiar código */
+.copy-code-button {
+    position: absolute; /* Posiciona el botón de forma absoluta dentro de .code-block-wrapper. */
+    top: 10px; /* A 10px del borde superior. */
+    right: 10px; /* A 10px del borde derecho. */
+    background-color: rgba(255, 255, 255, 0.1); /* Fondo semi-transparente para que se fusione con el bloque de código. */
+    color: #E0E0E0; /* Texto claro para visibilidad. */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Borde sutil. */
+    border-radius: 5px; /* Bordes ligeramente redondeados. */
+    padding: 6px 12px; /* Espaciado interno del botón. */
+    font-size: 0.85em; /* Tamaño de fuente un poco más pequeño para el botón. */
+    cursor: pointer; /* Cambia el cursor a una mano para indicar que es interactivo. */
+    transition: background-color 0.2s ease, transform 0.1s ease, color 0.2s ease; /* Transiciones suaves para efectos de hover/active. */
+    z-index: 10; /* Asegura que el botón esté por encima del contenido del código. */
+}
+
+.copy-code-button:hover {
+    background-color: rgba(255, 255, 255, 0.2); /* Fondo ligeramente más opaco al pasar el ratón. */
+    transform: translateY(-1px); /* Efecto de "levantar" sutil. */
+    color: var(--neon-blue); /* El texto cambia a color neón (cian) al pasar el ratón. */
+}
+
+.copy-code-button:active {
+    transform: translateY(0); /* Vuelve a la posición original al hacer clic. */
+    background-color: rgba(255, 255, 255, 0.15); /* Fondo ligeramente diferente al hacer clic. */
+}
+
+/* Estilos para el elemento <pre> que contiene el código */
+.code-block-wrapper pre {
+    margin: 0; /* Elimina los márgenes predeterminados de <pre>. */
+    white-space: pre-wrap; /* Mantiene los espacios en blanco y los saltos de línea, y permite que las líneas largas se ajusten al ancho del contenedor. */
+    word-wrap: break-word; /* Rompe palabras largas si es necesario para evitar desbordamiento horizontal excesivo. */
+    overflow-x: auto; /* Permite el desplazamiento horizontal si una línea de código es demasiado larga para el contenedor. */
+    font-family: 'Fira Code', 'Cascadia Code', 'Consolas', 'Monaco', monospace; /* Fuentes monoespaciadas preferidas para la visualización de código. */
+    font-size: 0.9em; /* Tamaño de fuente ligeramente más pequeño para el código. */
+    line-height: 1.4; /* Espaciado entre líneas para mejorar la legibilidad del código. */
+    color: #f8f8f2; /* Color de texto general del código (un blanco hueso suave para contraste en fondo oscuro). */
+    padding-top: 10px; /* Añade un pequeño espacio en la parte superior para que el código no esté pegado al botón de copiar. */
+}
+
+/* Estilos de resaltado de sintaxis básico para <code> dentro de <pre> */
+/* NOTA: Para un resaltado completo y robusto (que detecte automáticamente diferentes tipos de tokens en varios lenguajes),
+   se recomienda encarecidamente integrar una librería de JavaScript como Prism.js o highlight.js.
+   Estos estilos son un intento básico de colorear si el código ya viene con clases como 'token tag', etc.,
+   o para dar una idea de cómo se vería si una librería de resaltado se aplica.
+   Tus colores --neon-blue y --neon-pink se usan para dar ese toque juvenil/futurista. */
+
+/* Colores genéricos para resaltar sintaxis */
+.code-block-wrapper code .token.comment,
+.code-block-wrapper code .token.prolog,
+.code-block-wrapper code .token.doctype,
+.code-block-wrapper code .token.cdata {
+    color: #6272a4; /* Azul grisáceo para comentarios, similar al tema Dracula. */
+}
+
+.code-block-wrapper code .token.punctuation {
+    color: #f8f8f2; /* Blanco suave para caracteres de puntuación. */
+}
+
+.code-block-wrapper code .token.selector,
+.code-block-wrapper code .token.tag {
+    color: var(--neon-blue); /* Cian neón para selectores CSS y etiquetas HTML. */
+}
+
+.code-block-wrapper code .token.property,
+.code-block-wrapper code .token.boolean,
+.code-block-wrapper code .token.number,
+.code-block-wrapper code .token.constant,
+.code-block-wrapper code .token.symbol,
+.code-block-wrapper code .token.attr-name,
+.code-block-wrapper code .token.deleted {
+    color: #bd93f9; /* Violeta para propiedades CSS, booleanos, números y nombres de atributos. */
+}
+
+.code-block-wrapper code .token.string,
+.code-block-wrapper code .token.url,
+.code-block-wrapper code .token.builtin,
+.code-block-wrapper code .token.char,
+.code-block-wrapper code .token.inserted {
+    color: #50fa7b; /* Verde claro para cadenas de texto (strings), URLs, funciones incorporadas. */
+}
+
+.code-block-wrapper code .token.entity,
+.code-block-wrapper code .token.atrule,
+.code-block-wrapper code .token.keyword,
+.code-block-wrapper code .token.attr-value {
+    color: var(--neon-pink); /* Magenta neón para entidades HTML, reglas @, palabras clave (keywords) y valores de atributos. */
+}
+
+.code-block-wrapper code .token.function,
+.code-block-wrapper code .token.class-name {
+    color: #ffb86c; /* Naranja claro para nombres de funciones y clases. */
+}
+
+.code-block-wrapper code .token.regex,
+.code-block-wrapper code .token.important,
+.code-block-wrapper code .token.variable {
+    color: #ff79c6; /* Rosa para expresiones regulares, modificadores importantes y variables. */
+}
+
+.code-block-wrapper code .token.bold {
+    font-weight: bold; /* Texto en negrita para tokens con clase 'bold'. */
+}
+.code-block-wrapper code .token.italic {
+    font-style: italic; /* Texto en cursiva para tokens con clase 'italic'. */
+}
+.code-block-wrapper code .token.entity {
+    cursor: help; /* Cursor de ayuda para entidades. */
+}
